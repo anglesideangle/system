@@ -3,9 +3,16 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    hardware.url = "github:nixos/nixos-hardware/master";
+    hardware = {
+      url = "github:nixos/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    disko = {
+      url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -14,8 +21,9 @@
     {
       self,
       nixpkgs,
+      hardware,
       lanzaboote,
-      ...
+      disko,
     }:
     let
       supportedSystems = [
@@ -32,19 +40,13 @@
       );
     in
     {
-      nixosModules = {
-        default = {
-          imports = [
-            modules/generic.nix
-            modules/boot.nix
-            modules/cosmic.nix
-            modules/apps.nix
-            modules/fonts.nix
-            modules/networking.nix
-            modules/audio.nix
-            lanzaboote.nixosModules.lanzaboote
-          ];
-        };
+      nixosConfigurations = import ./hosts {
+        inherit
+          nixpkgs
+          hardware
+          lanzaboote
+          disko
+          ;
       };
 
       devShells = forAllSystems (system: {

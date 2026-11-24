@@ -1,11 +1,3 @@
-*
-
-!.gitignore
-!README.md
-!LICENSE
-!flake.nix
-!flake.lock
-!/modules/
-!/modules/**
-
 .direnv/
+result/
+result-*/

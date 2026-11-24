@@ -4,7 +4,11 @@
   ...
 }:
 {
-  system.tools.nixos-generate-config.enable = lib.mkDefault false;
+  system.tools.nixos-generate-config.enable = false;
+  system.tools.nixos-install.enable = false;
+  system.tools.nixos-enter.enable = false;
+  system.tools.nixos-rebuild.enableRun0Elevation = true;
+
   environment.defaultPackages = lib.mkForce [
     pkgs.rsync
     pkgs.strace
@@ -31,45 +35,31 @@
 
   nix.channel.enable = false;
 
-  hardware.enableAllFirmware = false;
-  hardware.enableAllHardware = false;
-  hardware.enableRedistributableFirmware = true;
-
   documentation.man = {
     enable = true;
     man-db.enable = false;
     mandoc.enable = true;
   };
 
-  security.sudo.enable = false;
-  security.polkit.enablePkexecWrapper = false;
-  # security.shadow.enable = false;
-  security.account-utils.enable = true;
-
-  security.pam.services.login.startSession = true;
-
-  # security.lockKernelModules = true;
-  security.protectKernelImage = true;
-
-  boot.zswap.enable = true;
-
-  # prevent freezing on high loads
-  services.irqbalance.enable = true;
-
   # latest (lts) kernel?
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  services.fwupd.enable = true;
-
-  users.mutableUsers = false;
-  services.userborn.enable = true;
-
-  hardware.graphics.enable = true;
-
-  services.kmscon.enable = true;
-
   programs.nh = {
     enable = true;
-    flake = "/var/nixos";
+    flake = "/home/asa/system";
+  };
+
+  programs.ssh.extraConfig = ''
+    SetEnv TERM=xterm-256color
+    SetEnv COLORTERM=truecolor
+  '';
+
+  virtualisation = {
+    containers.enable = true;
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      dockerSocket.enable = true;
+    };
   };
 }

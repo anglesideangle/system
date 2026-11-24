@@ -1,23 +1,9 @@
 {
-  pkgs,
-  ...
-}:
-{
-  services.flatpak.enable = true;
-
-  # systemd.user.services.alacritty = {
-  #   description = "Alacritty Daemon";
-  #   wantedBy = [ "graphical.target" ];
-  #   serviceConfig = {
-  #     ExecStart = "${lib.getExe pkgs.alacritty} --daemon";
-  #     Restart = "on-failure";
-  #   };
-  # };
-
   programs.chromium = {
     enable = true;
 
     # https://github.com/RKNF404/chromium-hardening-guide/blob/main/configs/POLICIES.md
+    # TODO fix
     extraOpts = {
       "AIModeSettings" = 1;
       "AlternateErrorPagesEnabled" = false;
@@ -133,8 +119,4 @@
       # "WebUsbAskForUrls" = [ ] # whitelist of sites allowed to ask for webusb
     };
   };
-
-  environment.systemPackages = [
-    pkgs.helix
-  ];
 }

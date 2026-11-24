@@ -1,24 +1,26 @@
 {
+  lib,
   pkgs,
   ...
 }:
 {
-  fonts.packages = with pkgs; [
-    inter
-    jetbrains-mono
-    nerd-fonts.jetbrains-mono
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    noto-fonts-monochrome-emoji
-    font-awesome
-  ];
+  fonts.enableDefaultPackages = false;
+
+  fonts.packages =
+    with pkgs;
+    lib.mkForce [
+      inter
+      liberation_ttf
+      jetbrains-mono
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      noto-fonts-color-emoji
+    ];
 
   fonts.fontconfig = {
     enable = true;
-    # hinting.enable = false;
-    # antialias = false;
-    # subpixel.lcdfilter = "none";
+    allowBitmaps = false;
 
     defaultFonts = {
       sansSerif = [
@@ -28,10 +30,8 @@
         "Noto Sans CJK TC"
         "Noto Sans CJK JP"
         "Noto Sans CJK KR"
-        "Noto Sans Devanagari"
-        "Noto Sans Arabic"
-        "Liberation Sans"
         "DejaVu Sans"
+        "Noto Color Emoji"
       ];
 
       serif = [
@@ -40,10 +40,8 @@
         "Noto Serif CJK TC"
         "Noto Serif CJK JP"
         "Noto Serif CJK KR"
-        "Noto Serif Devanagari"
-        "Noto Serif Arabic"
-        "Liberation Serif"
         "DejaVu Serif"
+        "Noto Color Emoji"
       ];
 
       monospace = [
@@ -53,8 +51,8 @@
         "Noto Sans Mono CJK TC"
         "Noto Sans Mono CJK JP"
         "Noto Sans Mono CJK KR"
-        "Liberation Mono"
         "DejaVu Sans Mono"
+        "Noto Color Emoji"
       ];
 
       emoji = [
