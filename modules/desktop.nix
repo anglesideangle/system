@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   imports = [
     ./fonts.nix
-    ./apps.nix
+    ./chromium.nix
   ];
 
   services.displayManager.cosmic-greeter.enable = true;
@@ -15,7 +15,6 @@
     pkgs.helix
     pkgs.wl-clipboard
     pkgs.git
-    # pkgs.chromium
   ];
 
   programs.fzf = {
