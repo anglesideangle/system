@@ -12,9 +12,24 @@
   services.system76-scheduler.enable = true;
 
   environment.systemPackages = [
-    pkgs.helix
-    pkgs.wl-clipboard
     pkgs.git
+    pkgs.jujutsu
+    pkgs.fd
+    pkgs.ripgrep
+    pkgs.bat
+    pkgs.jq
+    pkgs.delta
+    pkgs.bubblewrap
+
+    pkgs.helix
+    pkgs.btop
+
+    pkgs.usbutils
+    pkgs.lm_sensors
+    pkgs.pciutils
+    pkgs.sysstat
+
+    pkgs.wl-clipboard
   ];
 
   programs.fzf = {

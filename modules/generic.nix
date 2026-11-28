@@ -12,7 +12,6 @@
   environment.defaultPackages = lib.mkForce [
     pkgs.rsync
     pkgs.strace
-    pkgs.util-linux
   ];
 
   nix.settings = {
